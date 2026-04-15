@@ -1,0 +1,1114 @@
+/* ============================================================
+   AGE TOURS — Group Tours Plugin Styles
+   Edit this file to control all tour display styling.
+   Colors: #00C4CC (teal), #336DBF (blue), #1E293B (dark)
+   ============================================================ */
+
+:root {
+    --gt-teal:   #00C4CC;
+    --gt-blue:   #336DBF;
+    --gt-dark:   #1E293B;
+    --gt-dark2:  #16202e;
+    --gt-card:   #1c2a3a;
+    --gt-border: rgba(255, 255, 255, 0.08);
+    --gt-lime:   #aaed2b;
+}
+
+/* ============================================================
+   ALL TOURS GRID  —  [group_tours] shortcode
+   ============================================================ */
+
+.gt-tours-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    padding: 0;
+    list-style: none;
+    font-family: "Outfit", sans-serif;
+}
+
+/* ── Card wrapper ── */
+.gt-tour-card {
+    background: var(--gt-dark);
+    border: 1px solid var(--gt-border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+    display: flex;
+    flex-direction: column;
+}
+
+.gt-tour-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Card thumbnail ── */
+.gt-tour-card__thumb {
+    position: relative;
+    height: 210px;
+    overflow: hidden;
+    background: var(--gt-dark2);
+}
+
+.gt-tour-card__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s;
+}
+
+.gt-tour-card:hover .gt-tour-card__thumb img {
+    transform: scale(1.06);
+}
+
+/* ── Featured badge on card ── */
+.gt-tour-card__badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--gt-teal);
+    color: #111;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 6px;
+}
+
+/* ── Card body ── */
+.gt-tour-card__body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.gt-tour-card__dest {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gt-teal);
+    margin-bottom: 6px;
+}
+
+.gt-tour-card__title {
+    font-family: "Bebas Neue", "Arial Black", sans-serif;
+    font-size: 28px;
+    color: #fff;
+    line-height: 1;
+    margin: 0 0 16px;
+}
+
+/* ── Meta chips (departs, duration, group) ── */
+.gt-tour-card__meta {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.gt-tour-card__chip {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--gt-border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 80px;
+}
+
+.gt-tour-card__chip-lbl {
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.gt-tour-card__chip-val {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* ── Price row ── */
+.gt-tour-card__price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: auto;
+    margin-bottom: 16px;
+}
+
+.gt-tour-card__from {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.gt-tour-card__price {
+    font-family: "Bebas Neue", "Arial Black", sans-serif;
+    font-size: 40px;
+    color: var(--gt-teal);
+    line-height: 1;
+}
+
+.gt-tour-card__pp {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+/* ── Card CTA button ── */
+.gt-tour-card__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--gt-blue);
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 13px 24px;
+    border-radius: 999px;
+    transition: background .2s;
+    font-family: "Outfit", sans-serif;
+}
+
+.gt-tour-card__btn:hover {
+    background: var(--gt-teal);
+    color: #fff;
+    text-decoration: none;
+}
+
+/* ============================================================
+   SINGLE TOUR FLYER
+   ============================================================ */
+
+/* ── Outer wrapper (wraps the whole page) ── */
+.gt-single-page-wrap {
+    background: #0f1a26;
+    min-height: 100vh;
+    padding: 60px 5vw;
+    box-sizing: border-box;
+}
+
+/* ── Flyer container ── */
+.gt-flyer {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--gt-border);
+    background: var(--gt-dark);
+    font-family: "Outfit", sans-serif;
+    max-width: 960px;
+    margin: 0 auto 40px;
+}
+
+/* ── LEFT PANEL ── */
+.gt-flyer__left {
+    background: var(--gt-dark2);
+    padding: 40px 36px;
+    display: flex;
+    flex-direction: column;
+}
+
+.gt-flyer__badge {
+    display: inline-block;
+    background: var(--gt-teal);
+    color: #111;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    width: fit-content;
+}
+
+.gt-flyer__thumb {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.gt-flyer__title {
+    font-family: "Bebas Neue", "Arial Black", sans-serif;
+    font-size: 44px;
+    line-height: .92;
+    color: var(--gt-blue);
+    margin: 0 0 10px;
+}
+
+.gt-flyer__dest {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gt-teal);
+    margin-bottom: 24px;
+}
+
+/* ── Flyer chips (departs, duration, group) ── */
+.gt-flyer__chips {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.gt-flyer__chip {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--gt-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+}
+
+.gt-flyer__chip-lbl {
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+    display: block;
+    margin-bottom: 3px;
+}
+
+.gt-flyer__chip-val {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* ── Flyer price ── */
+.gt-flyer__price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: auto;
+    margin-bottom: 24px;
+}
+
+.gt-flyer__from {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.gt-flyer__price {
+    font-family: "Bebas Neue", "Arial Black", sans-serif;
+    font-size: 56px;
+    color: var(--gt-teal);
+    line-height: 1;
+}
+
+.gt-flyer__pp {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+/* ── Reserve button ── */
+.gt-flyer__btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gt-blue);
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 800;
+    padding: 15px 28px;
+    border-radius: 999px;
+    width: fit-content;
+    transition: background .2s;
+    font-family: "Outfit", sans-serif;
+}
+
+.gt-flyer__btn:hover {
+    background: var(--gt-teal);
+    color: #fff;
+    text-decoration: none;
+}
+
+/* ── RIGHT PANEL ── */
+.gt-flyer__right {
+    display: flex;
+    flex-direction: column;
+    background: #192433;
+}
+
+/* ── Tabs ── */
+.gt-flyer__tabs {
+    display: flex;
+    border-bottom: 1px solid var(--gt-border);
+}
+
+.gt-tab-btn {
+    flex: 1;
+    padding: 18px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.45);
+    font-family: "Outfit", sans-serif;
+    transition: color .2s;
+    position: relative;
+}
+
+.gt-tab-btn.active {
+    color: #fff;
+}
+
+.gt-tab-btn.active::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 15%;
+    right: 15%;
+    height: 2px;
+    background: var(--gt-blue);
+    border-radius: 2px;
+}
+
+/* ── Tab panels ── */
+.gt-tab-panel {
+    display: none;
+    padding: 28px;
+    overflow-y: auto;
+    max-height: 440px;
+    flex: 1;
+}
+
+.gt-tab-panel.active {
+    display: block;
+}
+
+/* ── Itinerary ── */
+.gt-itin-day {
+    display: flex;
+    gap: 18px;
+    padding-bottom: 24px;
+    position: relative;
+}
+
+.gt-itin-day:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 17px;
+    top: 34px;
+    bottom: 0;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.gt-itin-dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(0, 196, 204, 0.1);
+    border: 1.5px solid rgba(0, 196, 204, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--gt-teal);
+    flex-shrink: 0;
+}
+
+.gt-itin-sublabel {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 3px;
+}
+
+.gt-itin-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.gt-itin-desc {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.55);
+    line-height: 1.6;
+}
+
+/* ── Highlights ── */
+.gt-highlights-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.gt-highlight-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--gt-border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.gt-highlight-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: rgba(51, 109, 191, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.gt-highlight-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gt-teal);
+    margin-bottom: 4px;
+}
+
+.gt-highlight-desc {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.5;
+}
+
+/* ── Includes / Excludes ── */
+.gt-includes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.gt-inc-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--gt-border);
+    border-radius: 10px;
+    font-size: 14px;
+    color: #fff;
+}
+
+.gt-inc-item.excluded {
+    opacity: .45;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.gt-inc-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--gt-teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.gt-inc-item.excluded .gt-inc-check {
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+}
+
+.gt-inc-check svg {
+    width: 11px;
+    height: 11px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 800px) {
+    .gt-flyer {
+        grid-template-columns: 1fr;
+    }
+
+    .gt-highlights-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gt-flyer__chips {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .gt-tours-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gt-flyer__chips {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .gt-tab-btn {
+        font-size: 11px;
+        padding: 14px 8px;
+    }
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+
+.gt-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(6px);
+}
+
+.gt-modal-overlay.is-open {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.gt-modal-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 20px;
+    transform: translateY(24px) scale(0.97);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.15) transparent;
+}
+
+.gt-modal-overlay.is-open .gt-modal-wrap {
+    transform: translateY(0) scale(1);
+}
+
+.gt-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 10;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0);
+    color: #fff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.gt-modal-close:hover {
+    background: rgba(255,255,255,0);
+    
+}
+
+.gt-modal-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 320px;
+    background: #1E293B;
+    border-radius: 20px;
+}
+
+.gt-modal-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(0,196,204,0.2);
+    border-top-color: #00C4CC;
+    border-radius: 50%;
+    animation: gt-spin 0.7s linear infinite;
+}
+
+@keyframes gt-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Inside modal the flyer has no max-width constraint */
+.gt-modal-wrap .gt-flyer {
+    max-width: 100%;
+    margin: 0;
+    border-radius: 20px;
+}
+
+/* Make "View Tour" button a modal trigger — style stays the same */
+.gt-tour-card__btn[data-tour-id] {
+    cursor: pointer;
+}
+
+/* ── Pagination ── */
+.gt-pagination {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 32px;
+    flex-wrap: wrap;
+}
+
+.gt-page-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    background: var(--gt-dark);
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all .2s;
+}
+
+.gt-page-btn:hover {
+    border-color: var(--gt-teal);
+    color: var(--gt-teal);
+}
+
+.gt-page-btn.gt-page-active {
+    background: var(--gt-blue);
+    border-color: var(--gt-blue);
+    color: #fff;
+}
+
+/* ── Load More ── */
+.gt-load-more-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 40px;
+}
+
+.gt-load-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #336DBF;
+    color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    font-family: "Outfit", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 36px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.gt-load-more-btn:hover:not(:disabled) {
+    border-color: var(--gt-teal);
+    color: var(--gt-teal);
+    background: rgba(0,196,204,0.06);
+}
+
+.gt-load-more-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.gt-load-more-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255,255,255,0.2);
+    border-top-color: var(--gt-teal);
+    border-radius: 50%;
+    animation: gt-spin 0.7s linear infinite;
+    display: inline-block;
+}
+
+.gt-load-more-count {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    margin: 0;
+}
+
+/* ── Deadline badge on card ── */
+.gt-tour-card__deadline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 12px;
+}
+
+.gt-tour-card__deadline.gt-deadline--urgent {
+    color: #f39c12;
+}
+
+.gt-flyer__deadline {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 20px;
+}
+
+.gt-flyer__deadline.gt-deadline--urgent {
+    color: #f39c12;
+}
+
+.gt-deadline-badge {
+    background: rgba(243,156,18,0.15);
+    border: 1px solid rgba(243,156,18,0.4);
+    color: #f39c12;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-left: 4px;
+}
+
+/* ══════════════════════════════════════════
+   BOOKING FORM
+══════════════════════════════════════════ */
+
+.gt-booking-wrap {
+    background: #192433;
+    border-radius: 20px;
+    padding: 40px;
+    min-height: 400px;
+}
+
+.gt-booking-header {
+    margin-bottom: 32px;
+}
+
+.gt-form-back {
+    background: transparent;
+    border: none;
+    color: var(--gt-teal);
+    font-family: "Outfit", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.2s;
+}
+
+.gt-form-back:hover { opacity: 0.75; }
+
+.gt-booking-title {
+    font-family: "Bebas Neue", "Arial Black", sans-serif;
+    font-size: 42px;
+    color: #fff;
+    margin: 0 0 10px;
+    line-height: 1;
+}
+
+.gt-booking-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.65;
+    max-width: 540px;
+    margin: 0;
+}
+
+/* ── Form grid ── */
+.gt-booking-form {}
+
+.gt-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.gt-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.gt-form-group--full {
+    grid-column: 1 / -1;
+}
+
+.gt-form-group label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+}
+
+.gt-required {
+    color: var(--gt-teal);
+}
+
+.gt-form-group input,
+.gt-form-group textarea {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: #fff;
+    font-family: "Outfit", sans-serif;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.gt-form-group input:focus,
+.gt-form-group textarea:focus {
+    border-color: var(--gt-teal);
+    background: rgba(0,196,204,0.05);
+}
+
+.gt-form-group input::placeholder,
+.gt-form-group textarea::placeholder {
+    color: rgba(255,255,255,0.2);
+}
+
+.gt-form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* ── Participant counter ── */
+.gt-participant-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.05);
+}
+
+.gt-participant-btn {
+    width: 44px;
+    height: 44px;
+    background: rgba(255,255,255,0.06);
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    flex-shrink: 0;
+    font-family: monospace;
+}
+
+.gt-participant-btn:hover {
+    background: rgba(0,196,204,0.15);
+    color: var(--gt-teal);
+}
+
+.gt-participant-wrap input[type="number"] {
+    border: none;
+    border-left: 1px solid rgba(255,255,255,0.08);
+    border-right: 1px solid rgba(255,255,255,0.08);
+    border-radius: 0;
+    background: transparent;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    width: 100%;
+    padding: 10px 0;
+    -moz-appearance: textfield;
+}
+
+.gt-participant-wrap input[type="number"]::-webkit-inner-spin-button,
+.gt-participant-wrap input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+}
+
+.gt-participant-wrap input:focus {
+    border-color: rgba(255,255,255,0.08);
+    background: transparent;
+}
+
+.gt-price-calc {
+    font-size: 12px;
+    color: var(--gt-teal);
+    font-weight: 600;
+    margin: 4px 0 0;
+    min-height: 18px;
+}
+
+/* ── Feedback ── */
+.gt-form-feedback {
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.gt-feedback--error {
+    background: rgba(231,76,60,0.12);
+    border: 1px solid rgba(231,76,60,0.3);
+    color: #e74c3c;
+}
+
+.gt-feedback--success {
+    background: rgba(0,196,204,0.1);
+    border: 1px solid rgba(0,196,204,0.3);
+    color: var(--gt-teal);
+}
+
+/* ── Submit button ── */
+.gt-submit-btn {
+    width: 100%;
+    background: var(--gt-blue);
+    color: #fff;
+    font-family: "Outfit", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 16px 28px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background 0.2s, transform 0.15s;
+    margin-bottom: 16px;
+}
+
+.gt-submit-btn:hover:not(:disabled) {
+    background: var(--gt-teal);
+    transform: translateY(-1px);
+}
+
+.gt-submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.gt-submit-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: gt-spin 0.7s linear infinite;
+    display: inline-block;
+}
+
+.gt-form-note {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    margin: 0;
+}
+
+/* ── Success screen ── */
+.gt-booking-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    text-align: center;
+    min-height: 380px;
+}
+
+.gt-success-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(0, 196, 204, 0.5));
+    border: 2px solid var(--gt-teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: var(--gt-teal);
+    margin-bottom: 24px;
+}
+
+.gt-success-title {
+    font-family: "Bebas Neue", "Arial Black", sans-serif;
+    font-size: 48px;
+    color: #fff;
+    margin: 0 0 16px;
+    line-height: 1;
+}
+
+.gt-success-msg {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    max-width: 440px;
+    margin: 0 0 32px;
+}
+
+.gt-success-close {
+    background: var(--gt-teal);
+    color: #fff;
+    font-family: "Outfit", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 13px 32px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.gt-success-close:hover { var(--gt-blue); }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+    .gt-form-grid {
+        grid-template-columns: 1fr;
+    }
+    .gt-booking-wrap {
+        padding: 28px 20px;
+    }
+    .gt-booking-title {
+        font-size: 32px;
+    }
+}
+
+.gt-tour-card__spots{
+	color:rgba(255, 255, 255, 0.45);
+}
